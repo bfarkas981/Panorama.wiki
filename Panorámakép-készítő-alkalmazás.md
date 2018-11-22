@@ -1,6 +1,6 @@
 A panoráma kép készítés alapja két egymást követő kép illesztése. 
 Lépések:
-* 1. és 2. kép illesztése teljes képbe (fullImage)
+*  1. és 2. kép illesztése teljes képbe (fullImage)
 * Teljes kép és 3. kép illesztése teljes képbe.
 * Teljes kép és 4. kép illesztése teljes képbe.
 * Teljes kép és n. kép illesztése teljes képbe.
