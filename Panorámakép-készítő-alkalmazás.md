@@ -39,7 +39,7 @@ Két kép illesztésekor át kell adni a forrás illetve a cél képet. Tehát m
 
 `def mergeTwoImage(imgDest, imgSource, isDebug=False)`
 
-![](https://github.com/bfarkas981/Panorama/tree/master/docs/twoImages.JPG)
+![](https://github.com/bfarkas981/Panorama/blob/master/docs/twoImages.JPG)
 
 Két kép illesztése az alábbi főbb lépésekből áll:
 ### 1. Kulcspontok detektálása és helyi leírok kivonása a két képből.
