@@ -10,3 +10,11 @@ Két kép illesztése az alábbi főbb lépésekből áll:
 2. Két kép egyeztetése a leírók alapján
 3. RANSAC algoritmus használatával egy homográfiai mátrix becslése a hozzáillő tulajdonságvektorok segítségével.
 4. Mátrix alapján a második kép transzformálása. Jelen esetben x,y irányú eltolása.
+
+
+Az alkalmazás indulásakor betölti a konstansként megadott számú könyvtárból a képeket.
+`TESTPATH="3"    # 1/2/3 Ebből a könyvtárból veszi a képeket`
+
+A képek betöltésekor ezeket a kiterjesztéseket veszi figyelembe az alkalmazás
+`INCLUDED_EXTENSIONS = ['JPG', 'bmp', 'png', 'gif']`
+
