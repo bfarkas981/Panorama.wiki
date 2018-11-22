@@ -47,3 +47,5 @@ Két kép illesztése az alábbi főbb lépésekből áll:
 ### 3. RANSAC algoritmus használatával egy homográfiai mátrix becslése a hozzáillő tulajdonságvektorok segítségével.
 ### 4. Mátrix alapján a második kép transzformálása. Jelen esetben x,y irányú eltolása.
 
+Összeillesztett kép (DEBUG mód):
+![](https://github.com/bfarkas981/Panorama/blob/master/docs/mergedImages.JPG)
