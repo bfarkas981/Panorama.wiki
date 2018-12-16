@@ -7,7 +7,7 @@ Lépések:
 
 Az alkalmazás indulásakor betölti a konstansként megadott számú könyvtárból a képeket.
 
-`TESTPATH="3"    # 1/2/3 Ebből a könyvtárból veszi a képeket`
+`TESTPATH="3"    # 1/2/3/4/5/6/7/8 Ebből a könyvtárból veszi a képeket`
 
 A képek betöltésekor ezeket a kiterjesztéseket veszi figyelembe az alkalmazás
 
@@ -49,3 +49,9 @@ Két kép illesztése az alábbi főbb lépésekből áll:
 
 Összeillesztett kép (DEBUG mód):
 ![](https://github.com/bfarkas981/Panorama/blob/master/docs/mergedImages.JPG)
+
+## Eredmények megjelenítés
+
+Az eredeti képek és az összeillesztett panorámakép matplotlib plotteren jelenik meg. Felső sorban az eredeti képek, alsó sorban pedig teljes szélességben a panorámakép.
+
+![](https://github.com/bfarkas981/Panorama/blob/master/docs/resultDisplay.JPG)
