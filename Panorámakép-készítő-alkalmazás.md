@@ -72,7 +72,7 @@ Két kép illesztéséhez legalább 4 megegyező sarokpont szükséges. RANSAC a
 Összeillesztett képen DEPUG módban megjelennek a kulcspontok és a köztük lévő kapcsolat is.
 ![](https://github.com/bfarkas981/Panorama/blob/master/docs/mergedImages.JPG)
 
-## Eredmények megjelenítés
+## Eredmények megjelenítése
 
 Az eredeti képek és az összeillesztett panorámakép matplotlib plotteren jelenik meg. Felső sorban az eredeti képek, alsó sorban pedig teljes szélességben a panorámakép.
 
