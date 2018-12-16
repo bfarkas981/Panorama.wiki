@@ -5,6 +5,11 @@ Lépések:
 * Teljes kép és 4. kép illesztése teljes képbe.
 * Teljes kép és n. kép illesztése teljes képbe.
 
+Annyi kép kerül összeillesztésre, amennyi található az adott könyvtárban.
+
+![](https://github.com/bfarkas981/Panorama/blob/master/docs/activity.png)
+
+
 Az alkalmazás indulásakor betölti a konstansként megadott számú könyvtárból a képeket.
 
 `TESTPATH="3"    # 1/2/3/4/5/6/7/8 Ebből a könyvtárból veszi a képeket`
