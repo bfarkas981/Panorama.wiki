@@ -55,6 +55,7 @@ Két kép illesztése az alábbi főbb lépésekből áll:
 3. Két kép egyeztetése a leírók alapján. Az egyezés vizsgálata a CV2 BruteForce egyezéskereséssel történik a korábban kapott sarokpont információk alapjám.
 
     `matcher = cv2.DescriptorMatcher_create("BruteForce")`
+
     `rawMatches = matcher.knnMatch(featuresA, featuresB, 2)`
 
 Két kép illesztéséhez legalább 4 megegyező sarokpont szükséges. RANSAC algoritmus használatával egy homográfiai mátrix készül a hozzáillő tulajdonságvektorok segítségével. Homográfiai mátrix tartalmazza, hogy milyen irányú és mértékű mozgatást kell végezni a második képpel X,Y és Z irányban, hogy illeszkedjen az első képhez. Z irányú transzformációra jelen esetben nincs szükség.
