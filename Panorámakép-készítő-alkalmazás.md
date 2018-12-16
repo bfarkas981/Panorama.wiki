@@ -35,17 +35,17 @@ A teljes kép mérete az összeillesztés után kiírásra kerül:
 ## Két kép illesztése
 
 
-Két kép illesztésekor át kell adni a forrás illetve a cél képet. Tehát melyik képet illessze melyikhez. Ha valamelyik mérete <=1 akkor a másik lesz a visszatérő kép, tehát ez kerül a teljes képbe. Debug mód esetén a kulcspontok és a köztük lévő kapcsolat is megjelenik a képen.
+Két kép illesztésekor át kell adni a forrás illetve a cél képet. Tehát melyik képet illessze melyikhez. Ha valamelyik mérete <=1 akkor a másik lesz a visszatérő kép, tehát ez kerül a teljes képbe. Debug mód esetén a sarokpontok és a köztük lévő kapcsolat is megjelenik a képen.
 
 `def mergeTwoImage(imgDest, imgSource, isDebug=False)`
 
 ![](https://github.com/bfarkas981/Panorama/blob/master/docs/twoImages.JPG)
 
 Két kép illesztése az alábbi főbb lépésekből áll:
-### 1. Kulcspontok detektálása és helyi leírok kivonása a két képből.
-### 2. Két kép egyeztetése a leírók alapján
-### 3. RANSAC algoritmus használatával egy homográfiai mátrix becslése a hozzáillő tulajdonságvektorok segítségével.
-### 4. Mátrix alapján a második kép transzformálása. Jelen esetben x,y irányú eltolása.
+1. Rarokpontok detektálása és leíró adatok megállapítása a két képben.
+2. Két kép egyeztetése a leírók alapján
+3. RANSAC algoritmus használatával egy homográfiai mátrix becslése a hozzáillő tulajdonságvektorok segítségével. Homográfiai mátrix tartalmazza, hogy milyen irányú és mértékű mozgatást kell végezni a második képpel X,Y és Z irányban, hogy illeszkedjen az első képhez. Z irányú transzformációra jelen esetben nincs szükség.
+4. Mátrix alapján a második kép transzformálása. Jelen esetben X,Y irányú eltolása. 
 
 Összeillesztett kép (DEBUG mód):
 ![](https://github.com/bfarkas981/Panorama/blob/master/docs/mergedImages.JPG)
