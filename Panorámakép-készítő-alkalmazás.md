@@ -42,12 +42,23 @@ Két kép illesztésekor át kell adni a forrás illetve a cél képet. Tehát m
 ![](https://github.com/bfarkas981/Panorama/blob/master/docs/twoImages.JPG)
 
 Két kép illesztése az alábbi főbb lépésekből áll:
-1. Rarokpontok detektálása és leíró adatok megállapítása a két képben.
-2. Két kép egyeztetése a leírók alapján
-3. RANSAC algoritmus használatával egy homográfiai mátrix becslése a hozzáillő tulajdonságvektorok segítségével. Homográfiai mátrix tartalmazza, hogy milyen irányú és mértékű mozgatást kell végezni a második képpel X,Y és Z irányban, hogy illeszkedjen az első képhez. Z irányú transzformációra jelen esetben nincs szükség.
+
+1. Képek konvertálás szürkeárnyalatos képpé sarokpontok detektálásához. Erre azért van szükség, hogy minden pixel RGB kódja azonos R, G és B értékkel szerepeljen, így csak az egy színre kell elvégezni a detektálást. Ez az átalakítás nincs hatással a kimenetre, tehát a kész kép továbbra is színes marad.
+   `gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)`
+
+2. Sarokpontok detektálása és leíró adatok megállapítása a két képben ORB segítségével. Az ORB lényegében a FAST kulcspont detektor és a BRIEF leíró kombinációja, számos változtatással a teljesítmény növelése érdekében.  
+    `orb = cv2.ORB_create()`
+    `kps, features = orb.detectAndCompute(gray,None)`
+
+3. Két kép egyeztetése a leírók alapján. Az egyezés vizsgálata a CV2 BruteForce egyezéskereséssel történik a korábban kapott sarokpont információk alapjám.
+    `matcher = cv2.DescriptorMatcher_create("BruteForce")`
+    `rawMatches = matcher.knnMatch(featuresA, featuresB, 2)`
+Két kép illesztéséhez legalább 4 megegyező sarokpont szükséges. RANSAC algoritmus használatával egy homográfiai mátrix készül a hozzáillő tulajdonságvektorok segítségével. Homográfiai mátrix tartalmazza, hogy milyen irányú és mértékű mozgatást kell végezni a második képpel X,Y és Z irányban, hogy illeszkedjen az első képhez. Z irányú transzformációra jelen esetben nincs szükség.
+     `(H, status) = cv2.findHomography(ptsA, ptsB, cv2.RANSAC,reprojThresh)`
+
 4. Mátrix alapján a második kép transzformálása. Jelen esetben X,Y irányú eltolása. 
 
-Összeillesztett kép (DEBUG mód):
+Összeillesztett képen DEPUG módban megjelennek a kulcspontok és a köztük lévő kapcsolat is.
 ![](https://github.com/bfarkas981/Panorama/blob/master/docs/mergedImages.JPG)
 
 ## Eredmények megjelenítés
